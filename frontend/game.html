@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playing – Banana IQ Challenge 🍌</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="page">
+  <div class="card" style="max-width:560px;">
+
+    <!-- HUD row: score | question | streak | timer -->
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="scoreDisplay">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Question</span>
+        <span class="hud-value" id="questionDisplay">1/10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Streak</span>
+        <span class="hud-value" id="streakDisplay">🔥 0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Time</span>
+        <span class="hud-value timer" id="timerDisplay">15</span>
+      </div>
+    </div>
+
+    <!-- Progress bar (question 1–10) -->
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar" style="width:10%;"></div>
+    </div>
+
+    <!-- Question image -->
+    <div class="question-img-wrap" id="imageWrap">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Answer input + submit -->
+    <div class="answer-row">
+      <input
+        type="number"
+        id="answerInput"
+        placeholder="Your answer (0–9)"
+        min="0" max="9"
+        onkeydown="if(event.key==='Enter') submitAnswer()"
+      />
+      <button class="btn btn-primary" style="margin-top:0;" onclick="submitAnswer()">Submit</button>
+    </div>
+
+    <!-- Feedback flash -->
+    <p class="feedback" id="feedback"></p>
+
+    <!-- Streak bonus notification -->
+    <div id="streakBadge" class="streak-badge" style="display:none;">
+      🔥 Streak bonus +<span id="bonusAmt">0</span> pts!
+    </div>
+
+  </div>
+</div>
+
+<script src="js/game.js"></script>
+</body>
+</html>

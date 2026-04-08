@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Result – Banana IQ Challenge 🍌</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="page">
+  <div class="card">
+
+    <div class="logo" style="font-size:1.6rem;">🍌 Your IQ Result</div>
+
+    <!-- Big score number -->
+    <div class="result-score" id="finalScore">0</div>
+
+    <!-- IQ level badge -->
+    <div class="iq-badge" id="iqBadge">Calculating…</div>
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-val" id="statCorrect">0</div>
+        <div class="stat-lbl">Correct</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statTime">0s</div>
+        <div class="stat-lbl">Time Used</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="statStreak">0</div>
+        <div class="stat-lbl">Best Streak</div>
+      </div>
+    </div>
+
+    <!-- Save status -->
+    <p id="saveStatus" class="msg"></p>
+
+    <!-- Action buttons -->
+    <button class="btn btn-primary" onclick="playAgain()">🔄 Play Again</button>
+    <button class="btn btn-secondary" onclick="goLeaderboard()">🏆 Leaderboard</button>
+
+    <p class="footer-note">
+      Logged in as <strong id="usernameDisplay">—</strong>
+    </p>
+  </div>
+</div>
+
+<script src="js/result.js"></script>
+</body>
+</html>
