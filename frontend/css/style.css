@@ -47,36 +47,59 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #ffb347 0%, #ffcc33 45%, #ff7e5f 100%);
+  background: linear-gradient(135deg, #F9C02A 0%, #FF8C42 50%, #FF4F5E 100%);
   background-attachment: fixed;
+  overflow: hidden;
+  position: relative;
 }
 
-/* floating depth blobs */
-body::before,
-body::after {
-  content: '';
+/* ── Floating blobs (injected via HTML .blob divs) ───────────────────────── */
+.blob {
   position: fixed;
   border-radius: 50%;
+  opacity: 0.15;
+  animation: blobDrift linear infinite;
   pointer-events: none;
   z-index: 0;
-  filter: blur(60px);
-  opacity: .5;
 }
-body::before {
-  width: 520px; height: 520px;
-  background: radial-gradient(circle, #fff5a0, transparent 70%);
-  top: -120px; left: -100px;
-  animation: blobDrift 14s ease-in-out infinite alternate;
-}
-body::after {
-  width: 420px; height: 420px;
-  background: radial-gradient(circle, #ffb3a0, transparent 70%);
-  bottom: -100px; right: -80px;
-  animation: blobDrift 18s ease-in-out infinite alternate-reverse;
-}
+.blob-1 { width: 320px; height: 320px; background: #fff;     top: -80px;  left: -80px; animation-duration: 18s; }
+.blob-2 { width: 200px; height: 200px; background: #FFD93D;  bottom: -60px; right: 10%; animation-duration: 14s; animation-delay: -4s; }
+.blob-3 { width: 150px; height: 150px; background: #FF4F5E;  top: 30%;   right: -50px; animation-duration: 20s; animation-delay: -8s; }
+.blob-4 { width: 100px; height: 100px; background: #fff;     bottom: 15%; left: 5%;    animation-duration: 16s; animation-delay: -2s; }
+
 @keyframes blobDrift {
-  from { transform: translate(0,0) scale(1); }
-  to   { transform: translate(40px,30px) scale(1.08); }
+  0%   { transform: translateY(0px)   rotate(0deg);   }
+  50%  { transform: translateY(-30px) rotate(180deg); }
+  100% { transform: translateY(0px)   rotate(360deg); }
+}
+
+/* ── Floating emoji particles ────────────────────────────────────────────── */
+.floaters {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.floater {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.25;
+  animation: floatUp linear infinite;
+  bottom: -10vh;
+}
+.floater:nth-child(1) { left: 8%;  font-size: 2.4rem; animation-duration: 12s; animation-delay: 0s;  }
+.floater:nth-child(2) { left: 20%; font-size: 1.8rem; animation-duration: 15s; animation-delay: -3s; }
+.floater:nth-child(3) { left: 35%; font-size: 2rem;   animation-duration: 11s; animation-delay: -7s; }
+.floater:nth-child(4) { left: 55%; font-size: 2.8rem; animation-duration: 14s; animation-delay: -1s; }
+.floater:nth-child(5) { left: 70%; font-size: 1.6rem; animation-duration: 13s; animation-delay: -5s; }
+.floater:nth-child(6) { left: 85%; font-size: 2.2rem; animation-duration: 16s; animation-delay: -9s; }
+
+@keyframes floatUp {
+  0%   { transform: translateY(0)       rotate(0deg);   opacity: 0;    }
+  10%  { opacity: 0.25; }
+  90%  { opacity: 0.25; }
+  100% { transform: translateY(-110vh)  rotate(360deg); opacity: 0;    }
 }
 
 /* ── Page wrapper ────────────────────────────────────────────────────────── */
@@ -94,15 +117,15 @@ body::after {
 
 /* ── Glass Card ──────────────────────────────────────────────────────────── */
 .card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
   border-radius: var(--radius);
   padding: 40px 36px;
   width: 100%;
   max-width: 520px;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 40px rgba(59,31,10,.25), 0 1px 0 rgba(255,255,255,.5) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   animation: cardIn .5s cubic-bezier(.4,0,.2,1) both;
 }
 @keyframes cardIn {
@@ -200,13 +223,23 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
 .btn:active { transform: scale(.97) !important; }
 
 .btn-primary {
-  background: linear-gradient(135deg, #FFD600, #FF9800);
-  color: #3B2A00;
-  box-shadow: 0 4px 20px rgba(255,150,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+  background: linear-gradient(135deg, #FFD93D, #FF8C42);
+  color: #3B1F0A;
+  box-shadow: 0 4px 20px rgba(255,140,66,.5), inset 0 1px 0 rgba(255,255,255,.4);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(255,255,255,0.18), transparent);
+  border-radius: inherit;
+  pointer-events: none;
 }
 .btn-primary:hover {
   filter: brightness(1.07);
-  box-shadow: 0 7px 30px rgba(255,140,0,.55);
+  box-shadow: 0 8px 28px rgba(255,140,66,.65);
   transform: translateY(-2px);
 }
 
@@ -549,13 +582,13 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
   border-radius: 16px;
   padding: 14px 24px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 4px 20px rgba(180,80,0,.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 20px rgba(59,31,10,.15);
 }
 .nav-logo {
   font-family: 'Fredoka One', cursive;
@@ -601,13 +634,13 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
 
 /* Hero card */
 .hero-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
   border-radius: var(--radius);
   padding: 40px 36px;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 40px rgba(59,31,10,.25), 0 1px 0 rgba(255,255,255,.5) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   animation: cardIn .5s cubic-bezier(.4,0,.2,1) both;
 }
 .hero-title {
@@ -656,15 +689,15 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
 
 /* Preview card — blurred puzzle image */
 .preview-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
   border-radius: var(--radius);
   overflow: hidden;
   position: relative;
   cursor: pointer;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 40px rgba(59,31,10,.25), 0 1px 0 rgba(255,255,255,.5) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   animation: cardIn .55s .1s cubic-bezier(.4,0,.2,1) both;
   transition: transform var(--transition), box-shadow var(--transition);
   min-height: 200px;
@@ -672,7 +705,7 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
   align-items: center;
   justify-content: center;
 }
-.preview-card:hover { transform: translateY(-3px); box-shadow: 0 14px 50px rgba(180,80,0,.28); }
+.preview-card:hover { transform: translateY(-3px); box-shadow: 0 14px 50px rgba(59,31,10,.35); }
 
 .preview-img {
   width: 100%;
@@ -726,13 +759,13 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
 
 /* Leaderboard mini card */
 .lb-mini-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
   border-radius: var(--radius);
   padding: 28px 24px;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 40px rgba(59,31,10,.25), 0 1px 0 rgba(255,255,255,.5) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   animation: cardIn .6s .15s cubic-bezier(.4,0,.2,1) both;
   flex: 1;
 }
@@ -783,13 +816,13 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
 
 /* ── Daily Brain Boost ────────────────────────────────────────────────────── */
 .boost-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.18);
+  border: 2px solid rgba(255,255,255,0.35);
   border-radius: var(--radius);
   padding: 28px 24px;
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 40px rgba(59,31,10,.25), 0 1px 0 rgba(255,255,255,.5) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   animation: cardIn .65s .2s cubic-bezier(.4,0,.2,1) both;
 }
 .boost-quote {
