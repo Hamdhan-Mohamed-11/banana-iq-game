@@ -4,14 +4,14 @@
 // Flow:
 //   1. Guard: must be logged in (username in localStorage)
 //   2. Load a question from the backend (→ Banana API)
-//   3. Start a 15-second countdown timer
+//   3. Start a 30-second countdown timer
 //   4. On submit (or timeout): check answer, calculate score, update streak
 //   5. After 10 questions: save result to DB, redirect to result.html
 // ============================================
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const TOTAL_QUESTIONS  = 10;   // number of puzzles per game
-const TIME_PER_Q       = 15;   // seconds per question
+const TIME_PER_Q       = 30;   // seconds per question (updated from 15 → 30)
 const BASE_SCORE       = 100;  // max points for a correct answer
 const STREAK_BONUS     = 25;   // bonus points per streak level (×streak count)
 

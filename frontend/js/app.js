@@ -75,7 +75,7 @@ async function handleLogin() {
       showMsg('login-msg', '✅ ' + data.message, 'success');
 
       // Short delay so user sees the success message, then redirect
-      setTimeout(() => { window.location.href = 'game.html'; }, 700);
+      setTimeout(() => { window.location.href = 'home.html'; }, 700);
     } else {
       showMsg('login-msg', '❌ ' + data.message, 'error');
     }

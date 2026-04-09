@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home – Banana IQ Challenge 🍌</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="home-page">
+
+  <!-- ── TOP NAV ──────────────────────────────────────────────────────────── -->
+  <nav class="home-nav">
+    <div class="nav-logo">🍌 Banana IQ Challenge</div>
+    <div class="nav-user">
+      Welcome back, <strong id="navUsername">Player</strong>
+      <button class="nav-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ── MAIN GRID (left + right) ─────────────────────────────────────────── -->
+  <div class="home-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="home-left">
+
+      <!-- Hero card -->
+      <div class="hero-card">
+        <div class="hero-title">Banana IQ <span>Challenge</span> 🍌</div>
+        <p class="hero-desc">
+          Solve 10 visual math puzzles under time pressure.
+          Answer fast, build streaks, and claim your spot on the leaderboard.
+          How smart are you <em>really</em>?
+        </p>
+
+        <!-- Quick-stat pills -->
+        <div class="hero-stats">
+          <span class="quick-stat">🧩 10 Questions</span>
+          <span class="quick-stat">⏱️ 30s Per Question</span>
+          <span class="quick-stat">🔥 Streak Bonuses</span>
+          <span class="quick-stat">🏆 Live Leaderboard</span>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="startGame()">🚀 Start Game</button>
+          <button class="btn btn-secondary" onclick="location.href='leaderboard.html'">🏆 Leaderboard</button>
+        </div>
+      </div>
+
+      <!-- Blurred puzzle preview card (image injected by home.js) -->
+      <div class="preview-card" id="previewCard" onclick="startGame()" title="Click to start playing">
+        <div class="preview-overlay">
+          <span class="play-icon">▶️</span>
+          <p>Play Now</p>
+          <small>Click to jump straight in</small>
+        </div>
+      </div>
+
+    </div><!-- /home-left -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="home-right">
+
+      <!-- Mini leaderboard -->
+      <div class="lb-mini-card">
+        <div class="section-title">🏅 Top Players</div>
+        <div id="lbMiniContent">
+          <div class="spinner"></div>
+        </div>
+        <button class="btn btn-secondary" style="margin-top:16px;" onclick="location.href='leaderboard.html'">
+          View Full Leaderboard →
+        </button>
+      </div>
+
+      <!-- Daily Brain Boost quote -->
+      <div class="boost-card">
+        <div class="section-title">💡 Daily Brain Boost</div>
+        <p class="boost-quote">
+          <span id="quoteContent"></span><span class="typing-cursor"></span>
+        </p>
+      </div>
+
+    </div><!-- /home-right -->
+  </div><!-- /home-grid -->
+
+</div><!-- /home-page -->
+
+<script src="js/home.js"></script>
+</body>
+</html>
