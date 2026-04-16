@@ -700,7 +700,7 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
   -webkit-backdrop-filter: blur(18px);
   animation: cardIn .55s .1s cubic-bezier(.4,0,.2,1) both;
   transition: transform var(--transition), box-shadow var(--transition);
-  min-height: 200px;
+  min-height: 253px;
   display: flex;
   align-items: center;
   justify-content: center;
