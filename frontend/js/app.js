@@ -48,7 +48,12 @@ function switchTab(tab) {
 // ── Login ─────────────────────────────────────────────────────────────────────
 
 /**
- * Send login credentials to backend and redirect on success.
+ * Send login credentials to backend.
+ * On success → store username + set OTP pending flag → redirect to otp.html.
+ *
+ * CHANGED (2FA): Previously redirected straight to home.html.
+ *                Now sets 'banana_pending_otp' in sessionStorage and
+ *                redirects to otp.html instead.
  */
 async function handleLogin() {
   const username = document.getElementById('login-username').value.trim();
@@ -70,12 +75,15 @@ async function handleLogin() {
     const data = await res.json();
 
     if (data.success) {
-      // Save username to localStorage for use in game + result pages
+      // Save username so home.html and other pages can read it
       localStorage.setItem('banana_username', data.username);
+
       showMsg('login-msg', '✅ ' + data.message, 'success');
 
-      // Short delay so user sees the success message, then redirect
-      setTimeout(() => { window.location.href = 'home.html'; }, 700);
+      // ── 2FA: set pending flag, then go to OTP page ──
+      sessionStorage.setItem('banana_pending_otp', '1');
+      setTimeout(() => { window.location.href = 'otp.html'; }, 700);
+
     } else {
       showMsg('login-msg', '❌ ' + data.message, 'error');
     }

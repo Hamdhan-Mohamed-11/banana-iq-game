@@ -7,6 +7,7 @@
 //   3. Fetch a blurred puzzle preview image
 //   4. Fetch top-5 leaderboard and render mini rows
 //   5. Typing animation for rotating brain-boost quotes
+//      CHANGED: quotes now fetched from get_quotes.php
 //   6. Logout handler
 // ============================================
 
@@ -108,62 +109,91 @@ function escapeHTML(str) {
 }
 
 // ── Typing animation ──────────────────────────────────────────────────────────
-const QUOTES = [
+
+// Fallback quotes used if the API is unreachable
+const FALLBACK_QUOTES = [
   "The more you use your brain, the more brain you will have to use.",
   "An investment in knowledge pays the best interest.",
-  "The mind is not a vessel to be filled, but a fire to be kindled.",
-  "Logic will get you from A to B. Imagination will take you everywhere.",
-  "The difference between ordinary and extraordinary is practice.",
-  "Every expert was once a beginner. Keep going!",
   "Puzzles are not just games — they are workouts for the brain.",
-  "Intelligence is the ability to adapt to change.",
-  "The secret of getting ahead is getting started.",
-  "Sharpen your mind every day, and it will never grow dull.",
 ];
 
+let quotePool  = [];   // filled by fetchQuote() calls
 let quoteIndex = 0;
 let charIndex  = 0;
 let isDeleting = false;
+let typingTimer = null;
 
 const quoteContent = document.getElementById('quoteContent');
 
 /**
+ * Fetch one quote from the local backend API.
+ * On success, appends it to quotePool.
+ * Falls back gracefully if the backend is unreachable.
+ *
+ * CHANGED: replaces the old hardcoded QUOTES array.
+ */
+async function fetchQuote() {
+  try {
+    const res  = await fetch('../backend/get_quotes.php');
+    const data = await res.json();
+    if (data.success && data.quote) {
+      quotePool.push(data.quote);
+    }
+  } catch (err) {
+    // Silently ignore — fallback quotes handle offline scenarios
+    console.warn('Quotes API unreachable, using fallback.', err);
+  }
+}
+
+/**
  * Recursive typewriter animation.
- * Types forward → pauses → deletes → moves to next quote → repeat.
+ * Types forward → pauses → deletes → fetches next quote → repeat.
  */
 function typeQuote() {
-  const current = QUOTES[quoteIndex];
+  // If the pool is empty, use fallback quotes
+  const pool    = quotePool.length > 0 ? quotePool : FALLBACK_QUOTES;
+  const current = pool[quoteIndex % pool.length];
 
   if (!isDeleting) {
-    // Typing forward
     charIndex++;
     quoteContent.textContent = current.slice(0, charIndex);
 
     if (charIndex === current.length) {
-      // Pause at end before deleting
       isDeleting = true;
-      setTimeout(typeQuote, 2800);
+      typingTimer = setTimeout(typeQuote, 2800);
       return;
     }
-    setTimeout(typeQuote, 42); // typing speed (ms per character)
+    typingTimer = setTimeout(typeQuote, 42);
 
   } else {
-    // Deleting
     charIndex--;
     quoteContent.textContent = current.slice(0, charIndex);
 
     if (charIndex === 0) {
-      // Move to next quote
-      isDeleting  = false;
-      quoteIndex  = (quoteIndex + 1) % QUOTES.length;
-      setTimeout(typeQuote, 400); // brief pause before next quote starts
+      isDeleting = false;
+      quoteIndex++;
+
+      // Pre-fetch the next quote while the brief pause plays
+      fetchQuote();
+
+      typingTimer = setTimeout(typeQuote, 400);
       return;
     }
-    setTimeout(typeQuote, 22); // delete speed (faster than typing)
+    typingTimer = setTimeout(typeQuote, 22);
   }
+}
+
+/**
+ * Bootstrap the quote animation:
+ * pre-load two quotes, then start typing.
+ */
+async function initQuotes() {
+  // Pre-fetch two quotes so there's something in the pool right away
+  await Promise.all([fetchQuote(), fetchQuote()]);
+  typeQuote();
 }
 
 // ── Initialise ────────────────────────────────────────────────────────────────
 loadPreviewImage();
 loadMiniLeaderboard();
-typeQuote();
+initQuotes();

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify OTP – Banana IQ Challenge 🍌</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── OTP-specific extras (no existing styles modified) ── */
+    .otp-icon {
+      font-size: 3.2rem;
+      display: block;
+      text-align: center;
+      margin-bottom: 4px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);    }
+      50%       { transform: scale(1.12); }
+    }
+
+    .otp-heading {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.6rem;
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .otp-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Big, centred OTP input */
+    #otp-input {
+      text-align: center;
+      font-size: 2rem;
+      font-family: 'Fredoka One', cursive;
+      letter-spacing: 0.35em;
+      padding: 14px 10px;
+      border-radius: var(--radius);
+      border: 2.5px solid var(--glass-border);
+      background: rgba(255,255,255,0.55);
+      color: var(--text);
+      width: 100%;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    #otp-input:focus {
+      border-color: var(--sun-dark);
+      box-shadow: 0 0 0 3px rgba(245,168,0,0.25);
+    }
+
+    /* Shake animation for wrong OTP */
+    @keyframes shake {
+      0%,100% { transform: translateX(0);   }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px);  }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px);  }
+    }
+    .shake { animation: shake 0.4s ease; }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .back-link:hover { color: var(--peach); }
+  </style>
+</head>
+<body>
+
+<!-- Background decorations (same as index.html) -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="blob blob-4"></div>
+<div class="floaters">
+  <span class="floater">🍌</span>
+  <span class="floater">🔐</span>
+  <span class="floater">🍌</span>
+  <span class="floater">⭐</span>
+  <span class="floater">🍌</span>
+  <span class="floater">🧠</span>
+</div>
+
+<div class="page">
+  <div class="card">
+
+    <span class="otp-icon">🔐</span>
+    <h2 class="otp-heading">Two-Factor Verification</h2>
+    <p class="otp-sub">
+      Enter the 4-digit OTP sent to your device.<br>
+      <em>(Hint: it's <strong>1234</strong> for this demo)</em>
+    </p>
+
+    <div class="form-group">
+      <label for="otp-input">OTP Code</label>
+      <input
+        type="text"
+        id="otp-input"
+        placeholder="· · · ·"
+        maxlength="4"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        autocomplete="one-time-code"
+      />
+    </div>
+
+    <button class="btn btn-primary" onclick="handleOTP()">✅ Verify &amp; Continue</button>
+    <p id="otp-msg" class="msg"></p>
+
+    <a href="index.html" class="back-link" onclick="handleCancel()">← Back to Login</a>
+
+  </div>
+</div>
+
+<script src="js/otp.js"></script>
+</body>
+</html>
