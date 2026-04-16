@@ -877,3 +877,19 @@ input::placeholder { color: rgba(120,90,40,.45); font-weight: 600; }
   .answer-row .btn { width: 100%; }
   .home-right { flex-direction: column; }
 }
+
+.leaderboard-list {
+  max-height: 350px;   /* 👈 controls visible height */
+  overflow-y: auto;    /* 👈 enables scroll */
+  margin-top: 10px;
+  padding-right: 8px;
+}
+
+.leaderboard-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
